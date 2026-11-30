@@ -20,7 +20,7 @@ x = 0:n
 p = dhyper(x, M, N - M, n)
 barplot(p, x, ylab = "P(X = x)")
 Px = phyper(12, M, N - M, n) - phyper(5, M, N - M, n)
-cat(Px)
+cat("P(5 <= X <= 12) = ", Px)
 ```
 
 ## **Bài tập 4.3**
@@ -33,6 +33,7 @@ cat(Px)
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 # a)
 curve(dexp(x, 0.6), 0, 10, col = "blue", ylab = "Density")
 # b)
@@ -52,7 +53,7 @@ I2
 </div>
 ```{r}
 x = 0:8
-plot(x, dpois(x, 1),type = "h", main = "X~P(1)")
+plot(x, dpois(x, 1), type = 'h')
 ```
 
 ## **Bài tập 4.5**
@@ -61,6 +62,7 @@ plot(x, dpois(x, 1),type = "h", main = "X~P(1)")
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 curve(dchisq(x, 3), from = 0, to = 10)
 ```
 
@@ -74,9 +76,10 @@ curve(dchisq(x, 3), from = 0, to = 10)
 </div>
 ```{r}
 rm(list = ls())
-par(mfrow = c(2, 1))
-plot(0:50, dbinom(0:50, 50, 0.08), type = "h", main = "X~B(50, 0.08)", ylim = c(0, 0.25))
-plot(0:50, dpois(0:50, 4), type = "h", main = "X~P(4)", ylim = c(0, 0.25))
+par(mfrow = c(1, 2))
+x = 0:50
+plot(x, dbinom(x, 50, 0.08), type = "h", ylim = c(0, 0.25))
+plot(x, dpois(x, 4), type = "h", ylim = c(0, 0.25))
 ```
 
 ## **Bài tập 4.7**
@@ -86,8 +89,8 @@ plot(0:50, dpois(0:50, 4), type = "h", main = "X~P(4)", ylim = c(0, 0.25))
 </div>
 ```{r}
 rm(list = ls())
-plot(0:50, dbinom(0:50, 50, 0.4), type = "h", main = "X~B(50, 0.4)", col = "red")
-curve(dnorm(x, 20, sqrt(12)), add = TRUE, col = "blue")
+plot(0:50, dbinom(0:50, 50, 0.4), type = "h")
+curve(dnorm(x, 20, sqrt(12)), add = TRUE)
 ```
 
 ## **Bài tập 4.8**
@@ -97,10 +100,8 @@ curve(dnorm(x, 20, sqrt(12)), add = TRUE, col = "blue")
 </div>
 ```{r}
 rm(list = ls())
-P1 = dbinom(5, 10, 0.4)
-P2 = dbinom(5, 10, 0.6)
-P1
-P2
+pbinom(5, 10, 0.4)
+pbinom(5, 10, 0.6)
 ```
 
 ## **Bài tập 4.9**
@@ -109,8 +110,8 @@ P2
   </strong>
 </div>
 ```{r}
-P = pbinom(8, 12, 0.5) - pbinom(3, 12, 0.5)
-P
+rm(list = ls())
+pbinom(8, 12, 0.5) - pbinom(3, 12, 0.5)
 ```
 
 ## **Bài tập 4.10**
@@ -119,8 +120,9 @@ P
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 curve(dnorm(x, 5, 1), col = "red", from = -2, to = 12)
-curve(dnorm(x, 5, sqrt(2)), col = "blue", from = -2, to = 12, add = TRUE)
+curve(dnorm(x, 5, sqrt(2)), col = "blue", add = TRUE, from = -2, to = 12)
 ```
 
 ## **Bài tập 4.11**
@@ -129,10 +131,9 @@ curve(dnorm(x, 5, sqrt(2)), col = "blue", from = -2, to = 12, add = TRUE)
   </strong>
 </div>
 ```{r}
-Q1 = qnorm(0.025, 0, 1)
-Q2 = qnorm(0.975, 0, 1)
-Q1
-Q2
+rm(list = ls())
+qnorm(0.025, 0, 1)
+qnorm(0.975, 0, 1)
 ```
 
 ## **Bài tập 4.12**
@@ -141,8 +142,10 @@ Q2
   </strong>
 </div>
 ```{r}
-p = rpois(1000, 3)
-hist(p, col = "red")
+rm(list = ls())
+x = rpois(1000, 3)
+x
+hist(x)
 ```
 
 ## **Bài tập 4.13**
@@ -151,7 +154,8 @@ hist(p, col = "red")
   </strong>
 </div>
 ```{r}
-1 - ppois(4, 2)
+rm(list = ls())
+1 - ppois(5, 2)
 ```
 
 ## **Bài tập 4.14**
@@ -161,8 +165,8 @@ hist(p, col = "red")
 </div>
 ```{r}
 rm(list = ls())
-curve(dexp(x, 0.5), from = 1, to = 10, col = "red")
-curve(dexp(x, 1), from = 1, to = 10, add = TRUE, col = "blue")
+curve(dexp(x, 0.5), col = "red", from = 0, to = 10)
+curve(dexp(x, 1), col = "blue", add = TRUE, from = 0, to = 10)
 ```
 
 ## **Bài tập 4.15**
@@ -171,6 +175,7 @@ curve(dexp(x, 1), from = 1, to = 10, add = TRUE, col = "blue")
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 pexp(3, 0.2)
 ```
 
@@ -181,11 +186,10 @@ pexp(3, 0.2)
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 x = rnorm(500, 100, sqrt(15))
-tylemophong = mean(x >= 85 & x <= 115)
-tylelythuyet = pnorm(115, 100, sqrt(15)) - pnorm(85, 100, sqrt(15))
-tylelythuyet
-tylemophong
+x
+pnorm(115, 100, sqrt(15)) - pnorm(85, 100, sqrt(15))
 ```
 
 ## **Bài tập 4.17**
@@ -203,7 +207,8 @@ qchisq(0.9, 5)
   </strong>
 </div>
 ```{r}
-curve(df(x, 5, 10), from = -2, to = 12)
+rm(list = ls())
+curve(df(x, 5, 10), from = -2, to = 10)
 ```
 
 ## **Bài tập 4.19**
@@ -212,8 +217,9 @@ curve(df(x, 5, 10), from = -2, to = 12)
   </strong>
 </div>
 ```{r}
+par(mfrow = c(1, 2))
 plot(0:50, dbinom(0:50, 50, 0.1), type = "h", col = "red")
-plot(0:50, dpois(0:50, 5), type = "h", col = "blue", add = TRUE)
+plot(0:50, dpois(0:50, 5), type = "h", col = "blue")
 ```
 
 ## **Bài tập 4.20**
@@ -222,7 +228,7 @@ plot(0:50, dpois(0:50, 5), type = "h", col = "blue", add = TRUE)
   </strong>
 </div>
 ```{r}
-phyper(2, 30, 70, 10)
+phyper(2, 100, 70, 10)
 ```
 
 ## **Bài tập 4.21**
@@ -242,9 +248,6 @@ qqnorm(x)
   </strong>
 </div>
 ```{r}
-P = function(a, b, muy, sigma){
-  x = pnorm(b, muy, sigma) - pnorm(a, muy, sigma)
-  return (x)
-}
-P (1, 2, 1.5, 0.3)
+F = function(a, b, muy, sigma) pnorm(b, muy, sigma) - pnorm(a, muy, sigma)
+F(1, 2, 1.5, 0.3)
 ```
