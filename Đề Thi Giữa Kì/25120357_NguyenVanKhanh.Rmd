@@ -1,0 +1,92 @@
+---
+title: "Thi thực hành giữa kì - Xác suất thống kê"
+author: "25120357 - Nguyễn Văn Khánh"
+date: "2026-12-01"
+output: html_document
+---
+## Trắc nghiệm
+### **1.B**
+### **2.D**
+### **3.B**
+### **4.C**
+### **5.C**
+### **6.A**
+### **7.C**
+### **8.D**
+### **9.D**
+### **10.B**
+
+## Câu hỏi tự luận 
+### **Bài 1**
+```{r}
+rm(list = ls())
+#a)
+curve(dexp(x, 0.2), from = 0, to = 10, col = "red", main = "Bài 1", ylab = "Density")
+#b)
+curve(dexp(x, 0.5), from = 0, to = 10, col = "blue", main = "Bài 1", ylab = "Density", add = TRUE)
+#c)
+f = function(x, lambda = 0.2) ifelse(x >= 0, lambda * exp(-lambda * x), 0)
+x = 0:4
+cat("Cách 1: ", f(x), "\n")
+cat("Cách 2: ", dexp(x, 0.2), "\n")
+#d)
+cat("P(X > 0.5) =", pexp(0.5, 0.2, lower.tail = FALSE), "\n")
+cat("Phân vị mức 0.5 là: ", qexp(0.5, 0.2))
+```
+
+### **Bài 2**
+```{r}
+rm(list = ls())
+PhepThu = function(){
+  res = runif(2, min = 0, max = 1)
+  if (0 < res[1] & res[1] < res[2] & res[2] < 1){
+    return (res)
+  }
+  else PhepThu()
+}
+BienCo = function(){
+  res = PhepThu()
+  L1 = res[1]
+  L2 = res[2] - res[1]
+  L3 = 1 - res[2]
+  return ((L1 + L2 > L3) & (L1 + L3 > L2) & (L2 + L3 > L1))
+}
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất để 3 khúc đó tạo thành 1 tam giác là: ", P)
+```
+
+### **Bài 3**
+```{r}
+rm(list = ls())
+Experiment = function(n, k){
+  CacCua = 1:n
+  CuaChon = sample(CacCua, 1)
+  CuaCoXe = sample(CacCua, 1)
+  
+  CuaChuaChon = CacCua[CacCua != CuaChon]
+  CuaCoDe = CuaChuaChon[CuaChuaChon != CuaCoXe]
+  CuaMo = CuaCoDe[sample(1:length(CuaCoDe), k)]
+  
+  #CuaCoTheDoi = CacCua[CacCua != CuaChon & CacCua != CuaMo]
+  CuaCoTheDoi = character()
+  for (i in 1:length(CacCua)){
+    if (!(i %in% CuaChon) & !(i %in% CuaMo)){
+      CuaCoTheDoi = append(CuaCoTheDoi, i)
+    }
+  }
+  CuaDoi = CuaCoTheDoi[sample(1:length(CuaCoTheDoi), 1)]
+  
+  DoiCua = (CuaDoi == CuaCoXe)
+  GiuNguyen = (CuaChon == CuaCoXe)
+  return (c(GiuNguyen, DoiCua))
+}
+n = 5
+k = 2
+QuanTrac = replicate(10000, Experiment(n, k))
+P_GiuNguyen = mean(QuanTrac[1, ])
+P_DoiCua = mean(QuanTrac[2, ])
+cat("Xác suất giữ nguyên cửa thắng được xe hơi là: ",P_GiuNguyen, "\n")
+cat("Xác suất đổi cửa thắng được xe hơi là: ", P_DoiCua)
+```
