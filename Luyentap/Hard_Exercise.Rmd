@@ -11,29 +11,29 @@ output: html_document
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 Experiment = function(n, k){
   CacCua = 1:n
-  CuaCoXe = sample(CacCua, 1)
   CuaChon = sample(CacCua, 1)
+  CuaCoXe = sample(CacCua, 1)
   
   CuaChuaChon = CacCua[CacCua != CuaChon]
   CuaCoDe = CuaChuaChon[CuaChuaChon != CuaCoXe]
   CuaMo = CuaCoDe[sample(1:length(CuaCoDe), k)]
   
-  CuaDoi = CacCua[CacCua != CuaChon & CacCua != CuaMo]
-  QuyetDinhCuaDoi = CuaDoi[sample(1:length(CuaDoi), 1)]
+  CuaCoTheDoi = CacCua[CacCua != CuaChon & CacCua != CuaMo]
+  CuaDoi = CuaCoTheDoi[sample(1:length(CuaCoTheDoi), 1)]
   
+  DoiCua = (CuaDoi == CuaCoXe)
   GiuNguyen = (CuaChon == CuaCoXe)
-  DoiCua = (QuyetDinhCuaDoi == CuaCoXe)
   return (c(GiuNguyen, DoiCua))
 }
-# Test với trường hợp nổi tiếng có 3 cánh cửa gồm 1 cửa chứa xe và 2 cửa chứa dê
 n = 10000
 QuanTrac = replicate(n, Experiment(3, 1))
-P1 = mean(QuanTrac[1, ])
-P2 = mean(QuanTrac[2, ])
-P1
-P2
+P_GiuNguyen = mean(QuanTrac[1, ])
+P_DoiCua = mean(QuanTrac[2, ])
+cat("Xác suất giữ nguyên cửa trúng được xe là: ", P_GiuNguyen, "\n")
+cat("Xác suất đổi cửa trúng được xe là: ", P_DoiCua, "\n")
 ```
 
 ## **Bài tập 2**
@@ -42,23 +42,25 @@ P2
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 PhepThu = function(){
   res = runif(2, min = 0, max = 1)
-  if (res[1]> 0 & res[2] > res[1] & res[2] < 1){
+  if(0 < res[1] & res[1] < res[2] & res[2] < 1){
     return (res)
   }
   else PhepThu()
 }
-A = function(){
+BienCo = function(){
   res = PhepThu()
   L1 = res[1]
   L2 = res[2] - res[1]
   L3 = 1 - res[2]
-  return ((L1 + L2 > L3) & (L1 + L3 > L2) & (L2 + L3 >L1))
+  return ((L1 + L2 > L3) & (L1 + L3 > L2) & (L2 + L3 > L1))
 }
-BienCoA = replicate(10000, A())
-P = mean(BienCoA)
-cat("Xác suất để một cây que được bẻ ngẫu nhiên thành 3 khúc tạo thành tam giác là: ", P)
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất để một cây que thành 3 đoạn thẳng có thể tạo thành tam giác là: ", P)
 ```
 
 ## **Bài tập 3**
@@ -75,8 +77,7 @@ PhepThu = function(){
   }
   else PhepThu()
 }
-
-A = function(){
+BienCo = function(){
   res = PhepThu()
   res = sort(res)
   d1 = res[2] - res[1]
@@ -84,9 +85,10 @@ A = function(){
   d3 = 2*pi - res[3] + res[1]
   return (d1 >= pi | d2 >= pi | d3 >= pi)
 }
-BienCoA = replicate(10000, A())
-P.A = mean(BienCoA)
-cat("Xác suất để ba điểm chọn được nằm trên một đường tròn là: ", P.A)
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất chọn 3 điểm trên một đường tròn mà nó cùng nằm trong một nửa đường tròn là: ", P)
 ```
 
 ## **Bài tập 4**
@@ -103,13 +105,14 @@ PhepThu = function(){
   }
   else PhepThu()
 }
-A = function(){
+BienCo = function(){
   res = PhepThu()
-  return (abs(res[1]) <= 1/sqrt(2) & abs(res[2]) <= 1/sqrt(2))
+  return ((abs(res[1]) <= 1/sqrt(2)) & abs(res[2]) <= 1/sqrt(2))
 }
-BienCoA = replicate(10000, A())
-P.A = mean(BienCoA)
-cat("Xác suất để điểm đó nằm trong hình vuông nội tiếp hình tròn là: ", P.A)
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất để điểm đó nằm trong hình vuông nội tiếp hình tròn là: ", P)
 ```
 
 ## **Bài tập 5**
@@ -122,26 +125,26 @@ rm(list = ls())
 PhepThu = function(){
   So = c("A", 2:10, "J", "Q", "K")
   Chat = c("Cơ", "Rô", "Chuồn", "Bích")
-  
-  So = rep(So, each = 4)
-  Chat = rep(Chat, times = 13)
+  So = rep(So, times = 4)
+  Chat = rep(Chat, each = 13)
   BoBai = paste(So, Chat, sep = " ")
-  x = sample(BoBai, size = 5, replace = FALSE)
-  return (x)
+  sample(BoBai, size = 5, replace = FALSE)
 }
-A = function(){
+BienCo = function(){
   res = PhepThu()
   So = character()
-  for (i in 1:length(res)){
+  for (i in 1:5){
     LaBai = strsplit(res[i], " ")[[1]][1]
     So = append(So, LaBai)
   }
   x = length(unique(So))
   return (x == 4)
 }
-BienCoA = replicate(10000, A())
-P.A = mean(BienCoA)
-cat("Xác suất có đúng 1 đôi trong 5 lá vừa rút là: ", P.A)
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất trong 5 lá rút được có đúng 1 đôi là: ", P)
+
 ```
 
 ## **Bài tập 6**
@@ -152,19 +155,18 @@ cat("Xác suất có đúng 1 đôi trong 5 lá vừa rút là: ", P.A)
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = 1:20, size = 5, replace = FALSE)
-A = function(){
-  x = PhepThu()
-  x = sort(x)
-  n = length(x)
-  cnt = 0
+BienCo = function(){
+  res = PhepThu()
+  res = sort(res)
   for (i in 1:4){
-    if (x[i + 1] - x[i] == 1){
+    if (res[i + 1] - res[i] == 1){
       return (TRUE)
     }
   }
   return (FALSE)
 }
-BienCoA = replicate(10000, A())
-P.A = mean(BienCoA)
-cat("Xác suất có ít nhất 2 số liên tiếp là: ", P.A)
+n = 10000
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất có ít nhất hai số liên tiếp là: ", P)
 ```

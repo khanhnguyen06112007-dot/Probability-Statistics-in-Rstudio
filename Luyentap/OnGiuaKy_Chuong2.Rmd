@@ -31,7 +31,6 @@ sample(x = c(rep("Đỏ", 3), rep("Xanh", 7)), size = 2, replace = FALSE)
 rm(list = ls())
 So = c("A", 2:10, "J", "Q", "K")
 Chat = c("Cơ", "Rô", "Chuồn", "Bích")
-
 So = rep(So, times = 4)
 Chat = rep(Chat, each = 13)
 BoBai = paste(So, Chat, sep = " ")
@@ -46,7 +45,7 @@ sample(BoBai, size = 2, replace = FALSE)
 rm(list = ls())
 # Tung 4 lần
 sample(x = 1:6, size = 4, replace = TRUE)
-# Tung 6 lần
+# Tung 24 lần
 sample(x = 1:6, size = 24, replace = TRUE)
 ```
 
@@ -61,7 +60,7 @@ sample(x = 1:6, size = 24, replace = TRUE)
 rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
 A = function() sum(PhepThu()) > 9
-B = function() {
+B = function(){
   res = PhepThu()
   return (res[1] == res[2])
 }
@@ -78,22 +77,17 @@ B()
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
-A = function() sum(PhepThu()) > 9
-B = function() {
+AhopB = function(){
   res = PhepThu()
-  return (res[1] == res[2])
+  condition1 = sum(res) > 9
+  condition2 = (res[1] == res[2])
+  return (condition1 | condition2)
 }
 AgiaoB = function(){
   res = PhepThu()
   condition1 = sum(res) > 9
   condition2 = (res[1] == res[2])
   return (condition1 & condition2)
-}
-AhopB = function(){
-  res = PhepThu()
-  condition1 = sum(res) > 9
-  condition2 = (res[1] == res[2])
-  return (condition1 | condition2)
 }
 AhieuB = function(){
   res = PhepThu()
@@ -105,7 +99,7 @@ BhieuA = function(){
   res = PhepThu()
   condition1 = sum(res) > 9
   condition2 = (res[1] == res[2])
-  return (!condition1 & condition2)
+  return (condition2 & !condition1)
 }
 buA = function(){
   res = PhepThu()
@@ -117,8 +111,6 @@ buB = function(){
   condition2 = (res[1] == res[2])
   return (!condition2)
 }
-A()
-B()
 AgiaoB()
 AhopB()
 AhieuB()
@@ -144,9 +136,8 @@ QuanTracA = replicate(n, A())
 QuanTracB = replicate(n, B())
 P.A = mean(QuanTracA)
 P.B = mean(QuanTracB)
-cat("Xác suất để chọn được 2 banh đỏ là: ", P.A, "\n")
-cat("Xác suất để chọn được 2 banh, trong đó có đúng 1 banh xanh là: ", P.B)
-
+cat("Xác suất cả 2 banh đều đỏ là: ", P.A, "\n")
+cat("Xác suất có đúng 1 banh xanh là: ", P.B, "\n")
 ```
 
 ## **Bài tập 2.7**
@@ -158,21 +149,19 @@ rm(list = ls())
 PhepThu = function(){
   So = c("A", 2:10, "J", "Q", "K")
   Chat = c("Cơ", "Rô", "Chuồn", "Bích")
-
   So = rep(So, times = 4)
   Chat = rep(Chat, each = 13)
   BoBai = paste(So, Chat, sep = " ")
-  x = sample(BoBai, size = 2, replace = FALSE)
-  return (x)
+  sample(BoBai, size = 2, replace = FALSE)
 }
 BienCo = function(){
   res = PhepThu()
   strsplit(res[1], " ")[[1]][1] == strsplit(res[2], " ")[[1]][1]
 }
 n = 10000
-QuanTrac= replicate(n, BienCo())
+QuanTrac = replicate(n, BienCo())
 P = mean(QuanTrac)
-cat("Xác suất chúng cùng thuộc 1 quân bài là: ", P)
+cat("Xác suất chúng thuộc cùng quân bài là: ", P)
 ```
 
 ## **Bài tập 2.8**
@@ -205,13 +194,12 @@ Experiment = function(n, k){
   GiuNguyen = (CuaChon == CuaCoXe)
   return (c(GiuNguyen, DoiCua))
 }
-n = 3
-k = 1
-QuanTrac = replicate(10000, Experiment(n, k))
+n = 10000
+QuanTrac = replicate(n, Experiment(3, 1))
 P_GiuNguyen = mean(QuanTrac[1, ])
 P_DoiCua = mean(QuanTrac[2, ])
-cat("Xác suất để giữ nguyên cửa nhận được xe là: ", P_GiuNguyen, "\n")
-cat("Xác suất để đổi cửa nhận được xe là: ", P_DoiCua)
+cat("Xác suất để giữ nguyên cửa trúng được xe là: ", P_GiuNguyen, "\n")
+cat("Xác suất để đổi cửa trúng được xe là: ", P_DoiCua, "\n")
 ```
 
 ## **Bài tập 2.9**
@@ -222,12 +210,12 @@ cat("Xác suất để đổi cửa nhận được xe là: ", P_DoiCua)
 
 ```{r}
 rm(list = ls())
-PhepThu = function() sample(x = c("Sấp", "Ngửa"), size = 3, replace = TRUE)
+PhepThu = function() sample(x = c("Ngửa", "Sấp"), size = 3, replace = TRUE)
 BienCo = function() sum(PhepThu() == "Ngửa") >= 2
 n = 10000
 QuanTrac = replicate(n, BienCo())
 P = mean(QuanTrac)
-cat("Xác suất để số mặt ngửa nhiều hơn số mặt sấp là: ", P)
+cat("Xác suất để số mặt ngủa nhiều hơn số mặt sấp là: ", P)
 ```
 
 ## **Bài tập 2.10**
@@ -277,7 +265,7 @@ BienCo = function() sum(PhepThu() == "Nam") == 5
 n = 10000
 QuanTrac = replicate(n, BienCo())
 P = mean(QuanTrac)
-cat("Xác suất để cả 5 sinh viên đều là nam là: ", P)
+cat("Xác suất để cả 5 sinh viên là nam là: ", P)
 ```
 
 ## **Bài tập 2.13**
@@ -323,18 +311,18 @@ cat("Xác suất để hiệu số nút bằng 4 là: ", P)
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
-AB = function(){
+BienCo = function(){
   res = PhepThu()
   condition1 = sum(res) >= 10
   condition2 = sum(res == 6) >= 1
-  return (condition1 & condition2)
+  AB = condition1 & condition2
+  B = condition2
+  return (c(AB, B))
 }
-B = function() sum(PhepThu() == 6) >= 1
 n = 10000
-QuanTracAB = replicate(n, AB())
-QuanTracB = replicate(n, B())
-P.AB = mean(QuanTracAB)
-P.B = mean(QuanTracB)
+QuanTrac = replicate(n, BienCo())
+P.AB = mean(QuanTrac[1, ])
+P.B = mean(QuanTrac[2, ])
 P = P.AB / P.B
 cat("Xác suất để tổng số nút ít nhất là 10, biết có ít nhất 1 mặt là 6 là: ", P)
 ```
@@ -384,7 +372,7 @@ BienCo = function(){
 n = 10000
 QuanTrac = replicate(n, BienCo())
 P = mean(QuanTrac)
-cat("Xác suất để một con xúc xắc gấp đôi con xúc xắc còn lại là: ", P)
+cat("Xác suất để một con xúc xắc cho số nút gấp đôi con xúc xắc kia là: ", P)
 ```
 
 ## **Bài tập 2.18**
@@ -394,22 +382,16 @@ cat("Xác suất để một con xúc xắc gấp đôi con xúc xắc còn lạ
   </strong>
 </div>
 ```{r}
+rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
-A = function(){
-  res = PhepThu()
-  return (res[1] == res[2])
-}
-B = function(){
+BienCo = function(){
   res = PhepThu()
   return (abs(res[1] - res[2]) == 4)
 }
 n = 10000
-QuanTracA = replicate(n, A())
-QuanTracB = replicate(n, B())
-P.A = mean(QuanTracA)
-P.B = mean(QuanTracB)
-cat("Xác suất để hiệu số nút bằng 0 là: ", P.A, "\n")
-cat("Xác suất để hiệu số nút bằng 4 là: ", P.B, "\n")
+QuanTrac = replicate(n, BienCo())
+P = mean(QuanTrac)
+cat("Xác suất để hiệu số nút bằng 4 là: ", P)
 ```
 
 ## **Bài tập 2.19**
@@ -431,8 +413,7 @@ QuanTracB = replicate(n, B())
 P.A = mean(QuanTracA)
 P.B = mean(QuanTracB)
 cat("Xác suất để tổng hai số nhận được bằng 8 là: ", P.A, "\n")
-cat("Xác suất để ít nhất một trong 2 số là số 2 là: ", P.B, "\n")
-
+cat("Xác suất để ít nhất một trong hai số là 2 là: ", P.B, "\n")
 ```
 
 ## **Bài tập 2.20, 2.21, 2.22, 2.23**
@@ -447,29 +428,31 @@ cat("Xác suất để ít nhất một trong 2 số là số 2 là: ", P.B, "\n
 </div>
 ```{r}
 rm(list = ls())
-mau = c("Vang", "Do", "Cam", "Nau", "Xanh la", "Xanh duong")
+Keo = c("Vàng", "Đỏ", "Cam", "Nâu", "Xanh lá", "Xanh dương")
 p = c(0.14, 0.13, 0.2, 0.12, 0.2, 0.21)
-PhepThu = function(n) {
-  sample(mau, size = n, replace = TRUE, prob = p)
+ChonKeo = function(n) sample(Keo, size = n, replace = TRUE, prob = p)
+A = function(){
+  res = ChonKeo(1)
+  return (res != "Xanh lá" & res != "Xanh dương")
 }
-A = function() {
-  x = PhepThu(1)
-  x != "Xanh la" & x != "Xanh duong"
+B = function(){
+  res = ChonKeo(1)
+  return (res == "Đỏ" | res == "Cam" | res == "Vàng")
 }
-B = function() PhepThu(1) %in% c("Do", "Cam", "Vang")
-C = function() any(PhepThu(4) == "Xanh duong")
-D = function() length(unique(PhepThu(6))) == 6
-
+C = function(){
+  res = ChonKeo(4)
+  return (sum(res == "Xanh dương") >= 1)
+}
+D = function(){
+  res = ChonKeo(6)
+  x = length(unique(res))
+  return (x == 6)
+}
 Prob = function(BienCo, N = 10000) mean(replicate(N, BienCo()))
-
-res1 = Prob(A)  # Question a
-res2 = Prob(B)  # Question b
-res3 = Prob(C)  # Question c
-res4 = Prob(D)  # Question d
-cat("Xác suất để chọn ngẫu nhiên 1 viên kẹo thì không có màu xanh là: ", res1, "\n")
-cat("Xác suất để chọn ngẫu nhiên 1 viên kẹo thì được màu đỏ, cam, hoặc vàng là: ", res2, "\n")
-cat("Xác suất để chọn ngẫu nhiên 4 viên kẹo thì có ít nhất 1 màu xanh dương là: ", res3, "\n")
-cat("Xác suất để chọn ngẫu nhiên 6 viên kẹo thì được tất cả 6 màu khác nhau là: ", res4, "\n")
+Prob(A)
+Prob(B)
+Prob(C)
+Prob(D)
 ```
 
 ## **Bài tập 2.24**
@@ -485,13 +468,9 @@ rm(list = ls())
 PhepThu = function() sample(x = c(rep("Nam", 10), rep("Nữ", 10)), size = 5, replace = FALSE)
 A = function() sum(PhepThu() == "Nam") == 5
 B = function() sum(PhepThu() == "Nữ") == 4
-n = 10000
-QuanTracA = replicate(n, A())
-QuanTracB = replicate(n, B())
-P.A = mean(QuanTracA)
-P.B = mean(QuanTracB)
-cat("Xác suất để cả 5 sinh viên là nam là: ", P.A, "\n")
-cat("Xác suất để có đúng 4 sinh viên là nữ là: ", P.B, "\n")
+Prob = function(BienCo, N = 10000) mean(replicate(N, BienCo()))
+Prob(A)
+Prob(B)
 ```
 
 ## **Bài tập 2.25**
@@ -505,15 +484,18 @@ PhepThu = function(){
   res = runif(2, min = -1, max = 1)
   return (res)
 }
-BienCo= function(){
+BienCo = function(){
   res = PhepThu()
-  return (res[1]^2 + res[2]^2 <= 1)
+  if (res[1]^2 + res[2]^2 <= 1){
+    return (TRUE)
+  }
+  else return (FALSE)
 }
 n = 10000
 QuanTrac = replicate(n, BienCo())
 P = mean(QuanTrac)
 res = P * 4
-cat("Xấp xỉ số pi là: PI = ", res)
+cat("Xấp xỉ số pi: PI =", res)
 ```
 
 ## **Bài 2.26**
@@ -542,20 +524,20 @@ cat("Xác suất để có ít nhất 2 người cùng ngày sinh nhật là: ",
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
-AB = function(){
+BienCo = function(){
   res = PhepThu()
   condition1 = sum(res) > 10
   condition2 = sum(res == 6) >= 1
-  return (condition1 & condition2)
+  AB = condition1 & condition2
+  B = condition2
+  return (c(AB, B))
 }
-B = function() sum(PhepThu() == 6) >= 1
 n = 10000
-QuanTracAB = replicate(n, AB())
-QuanTracB = replicate(n, B())
-P.AB = mean(QuanTracAB)
-P.B = mean(QuanTracB)
+QuanTrac = replicate(n, BienCo())
+P.AB = mean(QuanTrac[1, ])
+P.B = mean(QuanTrac[2, ])
 P = P.AB / P.B
-cat("Xác suất để tổng số nút lớn hơn 10, biết rằng ít nhất 1 con ra mặt 6 là: ", P)
+cat("Xác suất để tổng số nút lớn hơn 10, biết có ít nhất 1 con ra 6 là: ", P)
 ```
 
 ## **Bài tập 2.28**
@@ -597,13 +579,12 @@ rm(list = ls())
 PhepThu = function(){
   Keo = c("Vàng", "Đỏ", "Cam", "Nâu", "Xanh lá", "Xanh dương")
   p = c(0.14, 0.13, 0.2, 0.12, 0.2, 0.21)
-  sample(Keo, size = 4, replace = FALSE, prob = p)
+  sample(Keo, size = 4, replace = TRUE)
 }
 BienCo = function() sum(PhepThu() == "Xanh dương") >= 1
 n = 10000
-QuanTrac = replicate(n, BienCo())
-P = mean(QuanTrac)
-cat("Xác suất để có ít nhất một viên kẹo màu xanh dương là: ", P)
+P = mean(replicate(n, BienCo()))
+cat("Xác suất để có ít nhất 1 viên kẹo màu xanh dương là: ", P)
 ```
 
 ## **Bài tập 2.30**
@@ -625,10 +606,8 @@ BienCo = function(){
   res = PhepThu()
   strsplit(res[1], " ")[[1]][2] == strsplit(res[2], " ")[[1]][2]
 }
-n = 10000
-QuanTrac = replicate(n, BienCo())
-P = mean(QuanTrac)
-cat("Xác suất lấy được 2 lá bài cùng một chất là: ", P)
+P = mean(replicate(10000, BienCo()))
+cat("Xác suất để hai lá thuộc cùng 1 chất là: ", P)
 ```
 
 ## **Bài tập 2.31**
@@ -648,22 +627,22 @@ PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
 A = function() sum(PhepThu()) == 7
 B = function() sum(PhepThu() == 6) >= 1
 C = function() sum(PhepThu()) %% 2 == 0
-AhopB = function(){
-  res = PhepThu()
-  condition1 = sum(res) == 7
-  condition2 = sum(res == 6) >= 1
-  return (condition1 | condition2)
-}
 AgiaoB = function(){
   res = PhepThu()
   condition1 = sum(res) == 7
   condition2 = sum(res == 6) >= 1
   return (condition1 & condition2)
 }
+AhopB = function(){
+  res = PhepThu()
+  condition1 = sum(res) == 7
+  condition2 = sum(res == 6) >= 1
+  return (condition1 | condition2)
+}
 buA = function(){
   res = PhepThu()
-  condition = sum(res) == 7
-  return (!condition)
+  condition1 = sum(res) == 7
+  return (!condition1)
 }
 AhieuC = function(){
   res = PhepThu()
@@ -672,20 +651,13 @@ AhieuC = function(){
   return (condition1 & !condition2)
 }
 Prob = function(BienCo, N = 10000) mean(replicate(N, BienCo()))
-P.A = Prob(A)
-P.B = Prob(B)
-P.C = Prob(C)
-P.AhopB = Prob(AhopB)
-P.AgiaoB = Prob(AgiaoB)
-P.buA = Prob(buA)
-P.AhieuC = Prob(AhieuC)
-cat("Xác suất tổng số chấm bằng 7 là: ", P.A, "\n")
-cat("Xác suất có ít nhất một mặt 6 chấm là: ", P.B, "\n")
-cat("Xác suất tổng số chấm là số chẵn là: ", P.C, "\n")
-cat("Xác suất tổng số chấm bằng 7 hoặc có ít nhất một mặt 6 chấm là: ", P.AhopB, "\n")
-cat("Xác suất tổng số chấm bằng 7 và có ít nhất một mặt 6 chấm là: ", P.AgiaoB, "\n")
-cat("Xác suất của biến cố đối của A là: ", P.buA, "\n")
-cat("Xác suất của A hiệu C là: ", P.AhieuC, "\n")
+Prob(A)
+Prob(B)
+Prob(C)
+Prob(AgiaoB)
+Prob(AhopB)
+Prob(AhieuC)
+
 ```
 
 ## **Bài tập 2.32**
@@ -697,16 +669,14 @@ cat("Xác suất của A hiệu C là: ", P.AhieuC, "\n")
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = 1:6, size = 2, replace = TRUE)
-AhieuC = function(){
+BienCo = function(){
   res = PhepThu()
-  condition1 = max(res) == 6
+  condition1 = sum(res) == 6
   condition2 = sum(res) >= 9
   return (condition1 & !condition2)
 }
-n = 10000
-QuanTrac = replicate(n, AhieuC())
-P = mean(QuanTrac)
-cat("Xác suất A hiệu C là: ", P)
+P = mean(replicate(10000, BienCo()))
+cat("Xác suất của A hiệu C là: ", P)
 ```
 
 ## **Bài tập 2.33**
@@ -717,15 +687,13 @@ cat("Xác suất A hiệu C là: ", P)
 ```{r}
 rm(list = ls())
 PhepThu = function() sample(x = c(rep("Đỏ", 6), rep("Xanh", 4)), size = 3, replace = FALSE)
-AhieuB = function(){
+BienCo = function(){
   res = PhepThu()
   condition1 = sum(res == "Đỏ") == 2
-  condition2 = res[1] == "Đỏ"
+  condition2 = (res[1] == "Đỏ")
   return (condition1 & !condition2)
 }
-n = 10000
-QuanTrac = replicate(n, AhieuB())
-P = mean(QuanTrac)
+P = mean(replicate(10000, BienCo()))
 cat("Xác suất của A hiệu B là: ", P)
 ```
 
@@ -738,23 +706,23 @@ cat("Xác suất của A hiệu B là: ", P)
 </div>
 ```{r}
 rm(list = ls())
-Coin = c("Xu 1", "Xu 2", "Xu 3")
-p = c(0.5, 0.6, 0.8)
-MoPhongMotLan = function(){
-  x = sample(Coin, 1)
-  p_ngua = if (x == "Xu 1") 1 - 0.5 else if(x == "Xu 2") 1 - 0.6 else 1 - 0.8
-  ketquatung = sample(c("Ngửa", "Sấp"), size = 5, replace = TRUE, prob = c(p_ngua, 1 - p_ngua))
-  SoMatNgua = sum(ketquatung == "Ngửa")
-  LaBonMatNgua = (SoMatNgua == 4)
-  LaDongXuBa = (x == "Xu 3")
-  return (c(LaBonMatNgua, LaDongXuBa & LaBonMatNgua))
+PhepThu = function(){
+  Xu = c("Xu 1", "Xu 2", "Xu 3")
+  p = c(0.5, 0.6, 0.8)
+  Coin = sample(Xu, 1)
+  p_ngua = if (Coin == "Xu 1") 1 - 0.5 else if (Coin == "Xu 2") 1 - 0.6 else 1 - 0.8
+  x = sample(x = c("Sấp", "Ngửa"), size = 5, replace = TRUE, prob = c(1 - p_ngua, p_ngua))
+  condition1 = (Coin == "Xu 3")
+  condition2 = (sum(x == "Ngửa") == 4)
+  AB = (condition1 & condition2)
+  B = (condition2)
+  return (c(AB, B))
 }
-n = 10000
-QuanTrac = replicate(n, MoPhongMotLan())
-P_AB = mean(QuanTrac[2, ])
-P_B = mean(QuanTrac[1, ])
-P = P_AB / P_B
-cat("Xác suất đồng xu được chọn là đồng xu 3 biết tung 5 lần thì được 4 lần ngửa: ", P)
+QuanTrac = replicate(10000, PhepThu())
+P.AB = mean(QuanTrac[1, ])
+P.B = mean(QuanTrac[2, ])
+P = P.AB / P.B
+cat("Xác suất đồng xu được chon là đồng xu số 3 biết rằng tung 5 lần thì được 4 mặt ngửa: ", P)
 ```
 
 ## **Bài tập 2.35**
